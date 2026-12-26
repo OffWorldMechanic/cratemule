@@ -1,0 +1,183 @@
+/* CrateMule — Coming Soon. Dark industrial, self-hosted, no external assets. */
+
+:root {
+  --cm-bg: #07080a;
+  --cm-ink: #f2f0ea;
+  --cm-muted: #a7adb6;
+  --cm-steel: #8fb4d9;
+  --cm-line: rgba(214, 222, 232, 0.22);
+  --cm-accent: #c8a15a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--cm-bg);
+  color: var(--cm-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+}
+
+.cm-page {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--cm-bg);
+}
+
+/* ---------- Header / logo slot ---------- */
+.cm-header {
+  display: flex;
+  justify-content: center;
+  padding: clamp(22px, 4.2vh, 44px) 20px 0;
+}
+
+.cm-logo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  max-width: min(78vw, 320px);
+}
+
+/* Real logo, once dropped in */
+.cm-logo-slot .cm-logo {
+  display: block;
+  width: auto;
+  height: clamp(132px, 21vh, 200px);
+  max-width: min(78vw, 320px);
+  object-fit: contain;
+}
+
+/* Placeholder wordmark */
+.cm-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 16px);
+  color: var(--cm-ink);
+}
+
+.cm-mark {
+  width: clamp(30px, 4.4vh, 42px);
+  height: auto;
+  color: #d9dde3;
+  flex: none;
+}
+
+.cm-wordmark-text {
+  display: inline-flex;
+  font-family: "Arial Narrow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  font-stretch: condensed;
+  font-size: clamp(26px, 4.2vh, 40px);
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-left: 0.16em;
+}
+
+.cm-wm-a { color: #f4f2ec; }
+.cm-wm-b { color: var(--cm-accent); }
+
+/* ---------- Stage ---------- */
+.cm-stage {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  min-height: 0;
+  padding: clamp(8px, 2vh, 24px) 20px clamp(26px, 5.5vh, 60px);
+  gap: clamp(10px, 2.4vh, 28px);
+}
+
+.cm-globe-wrap {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.cm-globe {
+  display: block;
+  /* Square box sized to the smaller side of its area, so the globe stays perfectly circular. */
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  max-width: 760px;
+  max-height: 760px;
+}
+
+@supports not (width: 1cqw) {
+  .cm-globe { width: min(78vw, 56vh); height: min(78vw, 56vh); }
+}
+
+/* ---------- Copy ---------- */
+.cm-copy {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cm-title {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(30px, 5.2vh, 52px);
+  line-height: 1.05;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-left: 0.22em;
+  color: var(--cm-ink);
+}
+
+.cm-line {
+  margin: clamp(10px, 1.8vh, 16px) 0 0;
+  font-size: clamp(14px, 1.9vh, 17px);
+  letter-spacing: 0.04em;
+  color: var(--cm-muted);
+}
+
+.cm-domain {
+  margin: clamp(14px, 2.4vh, 22px) 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(12px, 1.6vh, 14px);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding-left: 0.28em;
+  color: var(--cm-steel);
+}
+
+.cm-domain::before,
+.cm-domain::after {
+  content: "";
+  display: block;
+  width: clamp(22px, 4vw, 40px);
+  height: 1px;
+  background: var(--cm-line);
+}
+
+@media (max-width: 480px) {
+  .cm-title { font-size: clamp(26px, 7.2vw, 34px); letter-spacing: 0.14em; padding-left: 0.14em; white-space: nowrap; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .cm-header { padding-top: 12px; }
+  .cm-stage { padding-bottom: 14px; }
+}
